@@ -1,44 +1,53 @@
-.navbar {
+/* Navbar styles — uses CSS variables from globals.css for colors */
+#navbar{
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 20px 40 ;
+  justify-content: space-between;
+  padding: 2rem 47rem;
+  background: var(--background);
+  color: var(--foreground);
 }
 
-/* desktop menu */
-.nav-links {
+#logo{
+  font-weight: 700;
+}
+
+#my-menu{
+  list-style: none;
   display: flex;
-  gap: 15px;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
 }
 
-/* hide menu button on desktop */
-.menu-btn {
-  display: none;
+#my-menu a{
+  color: var(--foreground);
+  text-decoration: none;
 }
 
-/* MOBILE RESPONSIVE */
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;   /* hide menu links */
-    position: absolute;
-    top: 60px;
-    right: 20px;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    flex-direction: column;
-    gap: 10px;
-  }
+#my-menu a:hover{
+  text-decoration: underline;
+}
 
-  .nav-links.open {
-    display: flex;   /* show menu links when open */
-  }
+#theme-controls{
+  display: flex;
+  align-items: center;
+}
 
-  .menu-btn {
-    display: block;  /* show the ☰ button */
-    font-size: 30px;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
+#theme-toggle{
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.08);
+  
+  color: var(--foreground);
+  padding: 0.2rem 0.2rem;
+  border-radius: 100%;
+  cursor: pointer;
+}
+
+#theme-toggle:hover{
+  opacity: 0.9;
+}
+#theme-controls{
+  padding-left: 50px;
+
 }

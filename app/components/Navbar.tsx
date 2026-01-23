@@ -5,23 +5,45 @@ import "./Navbar.css"
 import { useState } from "react";
 
 export default function Navbar() {
-    const [open, setOpen] = useState(false);
+
+
+    const [theme, setTheme] = useState<string | null>(() => {
+        try {
+            return (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme')) || (typeof window !== 'undefined' && localStorage.getItem('theme')) || null;
+        } catch {
+            return null;
+        }
+    });
+
+    function toggleTheme() {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        try {
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        } catch {
+            // ignore
+        }
+    }
 
     return (
-        <nav className="navbar">
-            <div className="logo">Aymane.dev</div>
+    <nav id="navbar" className="navbar">
+        
 
-            <ul className={`nav-links ${open ? "open" : ""}`}>
-                <li><Link href="/">Home</Link></li>
-                <li><Link href="#about">About</Link></li>
-                <li><Link href="#projects">Projects</Link></li>
-                <li><Link href="#skills">Skills</Link></li>
-                <li><Link href="#contact">Contact</Link></li>
-            </ul>
+        <ul id="my-menu">
+            <li className=""><Link href="/">Home</Link></li>
+            <li><Link href="#about">About</Link></li>
+            <li><Link href="#projects">Projects</Link></li>
+            <li><Link href="#skills">Skills</Link></li>
+            <li><Link href="#contact">Contact</Link></li>
+        </ul>
 
-            <button className="menu-btn" onClick={() => setOpen(!open)}>
-                ☰
+        <div id="theme-controls">
+            <button id="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+                {theme === 'dark' ? '🌙 Dark' : '☀️ Light'}
             </button>
-        </nav>
+        </div>
+
+    </nav>
     );
 }

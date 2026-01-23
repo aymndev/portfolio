@@ -1,6 +1,7 @@
 const config = {
   plugins: {
-    "@tailwindcss/postcss": {},
+    // Tailwind removed — keep this file for PostCSS usage if needed
+    autoprefixer: {},
   },
 };
 
