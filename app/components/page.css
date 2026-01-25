@@ -1,0 +1,43 @@
+#about-me {
+    text-align: left;
+    padding: 5px 0 0 35rem;
+    text-align: justify;
+
+}
+
+#my-name {
+    text-transform: uppercase;
+    font-family: "Times", "Times New Roman", "Georgia", serif;
+}
+
+p {
+    padding-top: 9px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+#my-name {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+}
+#my-logos{
+    display: flex;
+    gap:3rem;
+    padding-left:48rem ;
+}
+:root {
+    --line-color: #ddd;
+}
+
+[data-theme="dark"] {
+    --line-color: #444;
+}
+
+#about-me {
+    border-bottom: 2px solid var(--line-color);
+}
+#about-me{
+    padding-bottom: 23rem;
+}

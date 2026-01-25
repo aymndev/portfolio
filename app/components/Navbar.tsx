@@ -3,6 +3,7 @@
 import Link from "next/link";
 import "./Navbar.css"
 import { useState } from "react";
+import Image from "next/image";
 
 export default function Navbar() {
 
@@ -40,7 +41,22 @@ export default function Navbar() {
 
         <div id="theme-controls">
             <button id="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-                {theme === 'dark' ? '🌙 Dark' : '☀️ Light'}
+                {theme === 'dark' ? (
+                    <Image 
+                        src="/moon.png"
+                        alt="Dark mode"
+                        width={18}
+                        height={18}
+                    />
+                ) : (
+                    <Image 
+                        src="/day-mode.png"
+                        alt="Light mode"
+                        width={22}
+                        height={22}
+                    />
+
+                )}
             </button>
         </div>
 
